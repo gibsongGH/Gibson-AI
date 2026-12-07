@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messy Folder Cleanup Demo</title>
+<style>
+/* VOICE: a trusted neighbour showing a small-business owner what happened to their files, plainly.
+   IDEA: a Windows folder window on a blueprint-blue field; files are paper, folders are manila.
+   PICTURE: the live folder window itself, stepping from mess to sorted to renamed to summary.
+   COLOUR and TYPE: matches gibson-ai.com: navy gradient hero, paper ground, aqua pill buttons, Inter; manila folders and a red flag keep their meaning.
+   LAYOUT: blue band with the title, the window overlapping it, numbered steps (a real sequence), then safety and contact. */
+:root{color-scheme:light;--bg:#f5f8fb;--ink:#10233d;--mute:#496178;--navy:#091a30;--blue:#2b72e6;--aqua:#23c4c5;--blue2:#e8f1fd;--manila:#f0cf86;--manila2:#fbf3de;--flag:#d93a24;--flag2:#fdecea;--line:#d8e3ee;--soft:#f5f8fb;--win:#ffffff;--ok:#17a8a9;--shadow:0 16px 45px rgba(12,38,70,.10)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.12;text-wrap:balance;margin:0;color:var(--navy)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{min-height:46px;padding:10px 18px;border-radius:999px;border:0;background:var(--aqua);color:var(--navy);font-weight:750;transition:transform .16s ease,box-shadow .16s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn.ghost{background:var(--win);color:var(--ink);border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.navi{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{color:var(--navy);text-decoration:none;font-weight:800;letter-spacing:.02em}.logo span{color:var(--blue)}
+.navi a.back{color:#35516c;font-weight:650;font-size:15px;text-decoration:none}.navi a.back:hover{color:var(--blue)}
+.top{color:#fff;padding:8px 0 150px;background:radial-gradient(circle at 84% 12%,#165cb5 0,transparent 27%),linear-gradient(125deg,#071426 0%,#0d315d 58%,#0b446e 100%)}
+.top h1{color:#fff}
+.eyebrow{color:#8de5e5;font-size:.82rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-top:56px}
+.top h1{font-size:clamp(2.55rem,5.2vw,4.75rem);line-height:1.05;letter-spacing:-.045em;margin:.65rem 0 1.2rem}
+.top p{max-width:59ch;margin:0 0 .9rem;font-size:1.13rem;color:#d9e9f9}
+.top p.note{font-size:.9rem;color:#b9d1e7;margin:1.1rem 0 0}
+.sample{display:inline-block;margin-top:14px;font-size:14px;color:#b9d1e7}
+.hero{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:3.5rem;align-items:center}
+.tease{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:20px;margin-top:40px;box-shadow:0 24px 65px rgba(0,0,0,.28)}
+.tease p{font-size:14px;color:#8de5e5;font-weight:700;margin:0 0 10px}
+.tf{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+.tf svg{width:28px;height:31px;flex:none}.tf.new{font-weight:700;margin-top:8px}
+.tf s{color:#7a839e}
+.arrow{display:block;text-align:center;color:#b9d1e7;font-size:13px;margin-top:8px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.tease{display:none}}
+</style>
+<nav class="nav"><div class="wrap navi"><a class="logo" href="https://gibson-ai.com">GIBSON <span>AI</span></a><a class="back" href="https://gibson-ai.com/#demo">Back to Gibson AI</a></div></nav>
+<header class="top">
+ <div class="wrap">
+  <div class="hero"><div>
+  <div class="eyebrow">Folder cleanup demo</div>
+  <h1>Untangle the shared folder.</h1>
+  <p>Watch a real run of my three-pass cleanup on a sample HVAC company's shared folder, with every file sorted, renamed and summarized. Click through each step at your own pace.</p>
+  <p>Nothing gets deleted, a backup is made first, and the owner approves every new file name.</p>
+  <p class="note">Bay State Comfort is a made-up company. Its 29 files are realistic samples written for this demo.</p>
+  </div>
+  <div class="tease" aria-hidden="true"><p>One file from the run</p>
+   <div class="tf"><svg viewBox="0 0 40 44"><path d="M7 2h18l9 9v30a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" fill="#fff" stroke="#c9cfdd" stroke-width="1.5"/><rect x="3" y="24" width="24" height="11" rx="2" fill="#d93a24"/><text x="15" y="32.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg><s>scan0012.pdf</s></div>
+   <span class="arrow">read, sorted into Receipts, renamed after approval</span>
+   <div class="tf new"><svg viewBox="0 0 40 44"><path d="M7 2h18l9 9v30a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" fill="#fff" stroke="#c9cfdd" stroke-width="1.5"/><rect x="3" y="24" width="24" height="11" rx="2" fill="#d93a24"/><text x="15" y="32.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Arial">PDF</text></svg>2026-11-27_Shell_Fuel-Van2.pdf</div>
+  </div></div>
+ </div>
+</header>
+
+<style>
+.stage{margin-top:-120px}
+.steps{display:flex;gap:6px;list-style:none;margin:0 0 10px;padding:0;overflow-x:auto}
+.steps li{flex:none}
+.steps button{min-height:46px;white-space:nowrap;border:0;border-radius:12px 12px 0 0;padding:10px 18px;background:rgba(255,255,255,.12);color:#fff;font-weight:650}.steps button:hover{background:rgba(255,255,255,.2)}
+.steps button[aria-current=step]{background:var(--win);color:var(--navy)}
+.steps b{margin-right:6px;color:var(--aqua)}
+.win{background:var(--win);border:1px solid var(--line);border-radius:0 22px 22px 22px;box-shadow:0 24px 60px -20px rgba(9,26,48,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:14px;color:var(--mute)}
+.bar .path{flex:1;background:var(--win);border:1px solid var(--line);border-radius:6px;padding:5px 10px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.pane{padding:20px;min-height:460px}
+.pane h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 16px;max-width:70ch}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding:12px 20px;background:var(--soft);font-size:14px;color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;align-content:start}
+.item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1px solid transparent;border-radius:6px;background:none;color:var(--ink);font-size:13px;line-height:1.25;text-align:center;overflow-wrap:anywhere;min-height:96px}
+.item:hover{background:var(--blue2)}.item[aria-pressed=true]{background:var(--blue2);border-color:var(--blue)}
+.item svg{width:40px;height:44px;flex:none}
+.peek{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:14px;align-self:start;position:sticky;top:12px}
+.peek h3{font-size:16px;font-stretch:100%;margin-bottom:8px;overflow-wrap:anywhere}
+.peek pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;margin:0;max-height:320px;overflow:auto}
+.peek p{margin:0;color:var(--mute);font-size:14px}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.peek{position:static}.grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}
+</style>
+<main class="wrap stage" id="demo">
+ <ol class="steps" id="steps" aria-label="Demo steps"></ol>
+ <section class="win" aria-live="polite">
+  <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="path" id="path">This PC &gt; Shared &gt; Messy_Folder</span></div>
+  <div class="pane" id="pane"></div>
+  <div class="foot" id="foot"></div>
+ </section>
+</main>
+
+<style>
+.checks{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:6px}
+.checks li{display:flex;gap:10px;align-items:baseline}
+.checks li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:var(--ok);transform:translateY(3px)}
+.checks li.wait{opacity:.35}
+.sortbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+.pile{display:flex;flex-wrap:wrap;gap:5px;align-content:start;border:1px dashed var(--line);border-radius:8px;padding:10px;min-height:120px}
+.pile span,.fly{font-size:12px;padding:3px 8px;border-radius:4px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.fly{position:fixed;z-index:9;pointer-events:none;background:var(--win);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-content:start}
+.fold{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--manila2);color:var(--ink);min-height:56px}
+.fold.rev{background:var(--flag2);border-color:color-mix(in srgb,var(--flag) 40%,transparent)}
+.fold[aria-pressed=true]{outline:2px solid var(--blue)}
+.fold svg{width:30px;height:26px;flex:none}.fold b{display:block;font-size:14px;overflow-wrap:anywhere}.fold small{color:var(--mute)}
+.detail{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.detail h3{font-size:17px;font-stretch:100%;margin-bottom:6px}
+.detail ul{margin:0;padding-left:18px}.detail li{margin:3px 0}.detail li span{color:var(--mute)}
+@media(max-width:760px){.sortbox{grid-template-columns:minmax(0,1fr)}}
+.sortbox.done{grid-template-columns:minmax(0,1fr)}.sortbox.done .pilewrap{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--line);padding:8px 6px}
+td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:top}
+td.n{color:var(--mute);text-align:right;width:2em}
+.old{overflow-wrap:anywhere}.new{overflow-wrap:anywhere;font-weight:600}
+.why{color:var(--mute);font-size:13px}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--blue)}
+details.log{margin-top:16px}details.log summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.unsure{margin-top:16px;border-left:4px solid var(--flag);background:var(--flag2);padding:10px 14px;border-radius:0 8px 8px 0}
+.unsure h3{font-size:16px;font-stretch:100%;margin-bottom:4px}.unsure ul{margin:0;padding-left:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+</style>
+
+<style>
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.seg button{min-height:44px;padding:8px 20px;border:0;background:none;color:var(--ink);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 16px;padding:0;list-style:none}
+.stats b{font-size:28px;font-weight:700;letter-spacing:-.03em;display:block;line-height:1.1;color:var(--ink)}
+.stats li{font-size:14px;color:var(--mute)}
+.tree{columns:2 320px;column-gap:28px}
+.tree section{break-inside:avoid;margin-bottom:14px}
+.tree h3{display:flex;align-items:center;gap:8px;font-size:15px;font-stretch:100%;padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tree h3 svg{width:22px;height:19px}.tree h3.rev{color:var(--flag)}
+.tree ul{list-style:none;margin:0;padding:0}
+.tree li{padding:3px 0 3px 30px;font-size:14px;overflow-wrap:anywhere}
+.tree li.r{font-weight:600}.tree li small{display:block;font-weight:400;color:var(--mute)}
+</style>
+
+<style>
+.doc{max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:16px;background:var(--win);padding:clamp(18px,4vw,40px);box-shadow:var(--shadow)}
+.doc h2{font-size:26px;margin-bottom:4px}
+.doc .meta{color:var(--mute);font-size:14px;margin:0 0 18px}
+.doc h3{font-size:18px;font-stretch:100%;margin:20px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.doc ul{margin:0;padding-left:20px}.doc li{margin:5px 0}
+.doc .amt{white-space:nowrap;font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:10px;background:var(--flag2);color:var(--flag);white-space:nowrap}
+</style>
+
+<style>
+.safe{padding:clamp(36px,5vw,64px) 0}
+.safe h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:22px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.three h3{font-size:19px;font-stretch:100%;margin-bottom:6px}
+.three p{margin:0;color:var(--mute)}
+.three svg{width:44px;height:44px;margin-bottom:10px}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.cta{color:#fff;padding:clamp(40px,6vw,72px) 0;background:radial-gradient(circle at 84% 12%,#165cb5 0,transparent 27%),linear-gradient(125deg,#071426 0%,#0d315d 58%,#0b446e 100%)}
+.cta h2{color:#fff}
+.cta h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:12px}
+.cta p{max-width:60ch;color:#d9e9f9;margin:0 0 18px}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.cta .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.42)}
+.cta .addr{font-weight:700;font-size:18px}
+footer{padding:22px 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line);background:var(--win)}footer a{color:inherit}
+</style>
+<section class="safe">
+ <div class="wrap">
+  <h2>Built so nothing can go missing</h2>
+  <div class="three">
+   <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="12" width="26" height="26" rx="3" fill="var(--manila)"/><rect x="12" y="6" width="26" height="26" rx="3" fill="none" stroke="var(--blue)" stroke-width="3"/></svg><h3>A full backup comes first</h3><p>Before a single file moves, the whole folder is copied next to itself, and the file counts are checked to match.</p></div>
+   <div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 14h12l4 4h16v20H6z" fill="var(--flag2)" stroke="var(--flag)" stroke-width="3" stroke-linejoin="round"/><path d="M22 24v6M22 34v.5" stroke="var(--flag)" stroke-width="3" stroke-linecap="round"/></svg><h3>Nothing is deleted</h3><p>Duplicates, old versions and personal files go into folders marked _REVIEW, with a reason for each, so you decide what to throw away.</p></div>
+   <div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="8" width="34" height="28" rx="4" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M13 22l6 6 12-12" fill="none" stroke="var(--ok)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>You approve every new name</h3><p>New names are only proposed at first, in a spreadsheet. Files are renamed only after you say yes, and a log records every move.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="wrap">
+  <h2>Have a shared folder that looks like the "before"?</h2>
+  <p>I help small businesses and town offices in and around Westborough, Massachusetts, clear up folders like this one. Send a short note about yours. No files are needed to start.</p>
+  <div class="row">
+   <a class="btn" href="mailto:ai.guy.nearby@gmail.com?subject=Folder%20cleanup%20for%20my%20business">Get this for your business</a>
+   <button class="btn ghost" id="copy" type="button">Copy email address</button>
+   <span class="addr">ai.guy.nearby@gmail.com</span>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">Gibson AI. Demo built from a real run on sample files. <a href="https://gibson-ai.com">Back to gibson-ai.com</a></div></footer>
+
+<script id="data" type="application/json">{"loose_count": 28, "total_files": 29, "before": ["IMG_scan_3.pdf", "INV-1052.txt", "Receipt (1).pdf", "Untitled document.txt", "Whitfield quote.txt", "after hours process notes.txt", "email_whitfield_complaint.txt", "insurance renewal.txt", "invoice 1047 copy.txt", "invoice_1039_paid.txt", "invoices/invoice_1047.txt", "job notes dana.txt", "lee 12-3.txt", "marcus_notes_dec1.txt", "old invoice 2025.txt", "pizza_dinner.pdf", "price_list.csv", "prices_NEW.csv", "quote final FINAL.txt", "quote_alvarez_v1.txt", "receipt_granite_nov.pdf", "receipt_supplyhouse_1107.pdf", "scan0012.pdf", "schedule Copy.csv", "supplier price increase.txt", "to do.txt", "tomas misc.txt", "vendor quotes furnaces.txt", "vendor_contacts.csv"], "folders": [{"name": "Admin", "review": false, "count": 4}, {"name": "Emails", "review": false, "count": 1}, {"name": "invoices", "review": false, "count": 3}, {"name": "Job Notes", "review": false, "count": 3}, {"name": "Pricing", "review": false, "count": 1}, {"name": "Quotes", "review": false, "count": 2}, {"name": "Receipts", "review": false, "count": 4}, {"name": "Schedules", "review": false, "count": 1}, {"name": "Vendors", "review": false, "count": 3}, {"name": "_REVIEW_Duplicates", "review": true, "count": 2}, {"name": "_REVIEW_Empty", "review": true, "count": 1}, {"name": "_REVIEW_Outdated", "review": true, "count": 3}, {"name": "_REVIEW_Personal", "review": true, "count": 1}], "move_log": [{"original": "INV-1052.txt", "from": "INV-1052.txt", "subfolder": "invoices", "reason": "Customer invoice #1052 (Oakridge); unpaid", "renamed_to": "2026-10-31_Oakridge-Property-Group_Invoice-1052.txt"}, {"original": "invoice_1039_paid.txt", "from": "invoice_1039_paid.txt", "subfolder": "invoices", "reason": "Customer invoice #1039 (Chen); paid 11/05", "renamed_to": "2026-10-25_Chen-Sofia_Invoice-1039-Paid.txt"}, {"original": "invoice_1047.txt", "from": "invoices/invoice_1047.txt", "subfolder": "invoices", "reason": "Already in the existing invoices folder; left in place", "renamed_to": "2026-11-16_Brennan-Tom_Invoice-1047.txt"}, {"original": "invoice 1047 copy.txt", "from": "invoice 1047 copy.txt", "subfolder": "_REVIEW_Duplicates", "reason": "Exact duplicate (same file hash) of invoices/invoice_1047.txt", "renamed_to": ""}, {"original": "Receipt (1).pdf", "from": "Receipt (1).pdf", "subfolder": "_REVIEW_Duplicates", "reason": "Same receipt #88213 as receipt_supplyhouse_1107.pdf; contents match, only a hidden PDF ID differs", "renamed_to": ""}, {"original": "quote_alvarez_v1.txt", "from": "quote_alvarez_v1.txt", "subfolder": "_REVIEW_Outdated", "reason": "Draft v1 ($12,100) marked superseded by the FINAL quote ($11,400)", "renamed_to": ""}, {"original": "price_list.csv", "from": "price_list.csv", "subfolder": "_REVIEW_Outdated", "reason": "Older prices ($85 diagnostic, $105 labor); prices_NEW.csv is current", "renamed_to": ""}, {"original": "old invoice 2025.txt", "from": "old invoice 2025.txt", "subfolder": "_REVIEW_Outdated", "reason": "Last year's invoice (12/2025), already paid", "renamed_to": ""}, {"original": "pizza_dinner.pdf", "from": "pizza_dinner.pdf", "subfolder": "_REVIEW_Personal", "reason": "Restaurant bill on a different card (ending 7712) than the business card (4410)", "renamed_to": ""}, {"original": "Untitled document.txt", "from": "Untitled document.txt", "subfolder": "_REVIEW_Empty", "reason": "File is empty; nothing to sort", "renamed_to": ""}, {"original": "scan0012.pdf", "from": "scan0012.pdf", "subfolder": "Receipts", "reason": "Shell fuel receipt for Van 2", "renamed_to": "2026-11-27_Shell_Fuel-Van2.pdf"}, {"original": "IMG_scan_3.pdf", "from": "IMG_scan_3.pdf", "subfolder": "Receipts", "reason": "Home Depot supply receipt", "renamed_to": "2026-12-02_HomeDepot_Supplies.pdf"}, {"original": "receipt_granite_nov.pdf", "from": "receipt_granite_nov.pdf", "subfolder": "Receipts", "reason": "Granite Mechanical parts receipt", "renamed_to": "2026-11-30_Granite-Mechanical_Receipt-G-5520.pdf"}, {"original": "receipt_supplyhouse_1107.pdf", "from": "receipt_supplyhouse_1107.pdf", "subfolder": "Receipts", "reason": "Northeast HVAC Supply parts receipt", "renamed_to": "2026-11-07_Northeast-HVAC-Supply_Receipt-88213.pdf"}, {"original": "quote final FINAL.txt", "from": "quote final FINAL.txt", "subfolder": "Quotes", "reason": "Current Alvarez heat pump quote Q-2291", "renamed_to": "2026-11-19_Alvarez-Mark_Quote-Q2291-Final.txt"}, {"original": "Whitfield quote.txt", "from": "Whitfield quote.txt", "subfolder": "Quotes", "reason": "Whitfield blower motor quote Q-2304", "renamed_to": "2026-12-04_Whitfield-Karen_Quote-Q2304.txt"}, {"original": "lee 12-3.txt", "from": "lee 12-3.txt", "subfolder": "Job Notes", "reason": "Lee's technician notes (Whitfield visit)", "renamed_to": "2026-12-03~_Whitfield-Karen_Job-Notes-Lee.txt"}, {"original": "marcus_notes_dec1.txt", "from": "marcus_notes_dec1.txt", "subfolder": "Job Notes", "reason": "Marcus's technician notes (Hendricks visit)", "renamed_to": "2026-12-01~_Hendricks_Job-Notes-Marcus.txt"}, {"original": "tomas misc.txt", "from": "tomas misc.txt", "subfolder": "Job Notes", "reason": "Tomas's technician notes (3 visits)", "renamed_to": ""}, {"original": "email_whitfield_complaint.txt", "from": "email_whitfield_complaint.txt", "subfolder": "Emails", "reason": "Customer complaint email from Karen Whitfield", "renamed_to": "2026-12-04~_Whitfield-Karen_Complaint-Email.txt"}, {"original": "vendor quotes furnaces.txt", "from": "vendor quotes furnaces.txt", "subfolder": "Vendors", "reason": "Three supplier quotes for 12 furnaces", "renamed_to": "2026-12-06~_BSC_Furnace-Quotes-3-Suppliers.txt"}, {"original": "vendor_contacts.csv", "from": "vendor_contacts.csv", "subfolder": "Vendors", "reason": "Supplier contact list", "renamed_to": "2026-12-06~_BSC_Vendor-Contacts.csv"}, {"original": "supplier price increase.txt", "from": "supplier price increase.txt", "subfolder": "Vendors", "reason": "Northeast HVAC Supply price notice", "renamed_to": "2026-12-06~_Northeast-HVAC-Supply_Price-Increase-Dec27.txt"}, {"original": "prices_NEW.csv", "from": "prices_NEW.csv", "subfolder": "Pricing", "reason": "Current service price list", "renamed_to": "2026-12-06~_BSC_Price-List-Current.csv"}, {"original": "schedule Copy.csv", "from": "schedule Copy.csv", "subfolder": "Schedules", "reason": "Technician schedule; 'Copy' in name but no original found", "renamed_to": "2026-12-06~_BSC_Tech-Schedule-Dec4-to-Dec9.csv"}, {"original": "insurance renewal.txt", "from": "insurance renewal.txt", "subfolder": "Admin", "reason": "Insurance renewal notice", "renamed_to": "2026-12-06~_Harbor-Insurance_Policy-Renewal-Due-Dec10.txt"}, {"original": "job notes dana.txt", "from": "job notes dana.txt", "subfolder": "Admin", "reason": "Owner reminders, not a job record", "renamed_to": ""}, {"original": "to do.txt", "from": "to do.txt", "subfolder": "Admin", "reason": "Office to-do list", "renamed_to": "2026-12-06~_BSC_To-Do-List.txt"}, {"original": "after hours process notes.txt", "from": "after hours process notes.txt", "subfolder": "Admin", "reason": "After-hours call process (how-to, not a job record)", "renamed_to": "2026-12-06~_BSC_After-Hours-Call-Steps.txt"}], "proposals": [{"folder": "Admin", "original": "after hours process notes.txt", "proposed": "2026-12-06~_BSC_After-Hours-Call-Steps.txt", "why": "No date inside; used the file's own date (Dec 6)"}, {"folder": "Admin", "original": "insurance renewal.txt", "proposed": "2026-12-06~_Harbor-Insurance_Policy-Renewal-Due-Dec10.txt", "why": "Only date inside is the Dec 10 due date, kept in the description; used the file's own date"}, {"folder": "Admin", "original": "to do.txt", "proposed": "2026-12-06~_BSC_To-Do-List.txt", "why": "Office list, no date inside; used the file's own date (Dec 6)"}, {"folder": "Emails", "original": "email_whitfield_complaint.txt", "proposed": "2026-12-04~_Whitfield-Karen_Complaint-Email.txt", "why": "Email mentions the late Friday visit; the schedule puts Whitfield on Fri 12/04, so sent that day or after"}, {"folder": "Job Notes", "original": "lee 12-3.txt", "proposed": "2026-12-03~_Whitfield-Karen_Job-Notes-Lee.txt", "why": "'12-3' in the name; the note says Thursday, and Dec 3, 2026 was a Thursday"}, {"folder": "Job Notes", "original": "marcus_notes_dec1.txt", "proposed": "2026-12-01~_Hendricks_Job-Notes-Marcus.txt", "why": "Note says 'Tues 12/1' (Dec 1, 2026 was a Tuesday). First name left out: Marcus wrote 'Linda I think'"}, {"folder": "Pricing", "original": "prices_NEW.csv", "proposed": "2026-12-06~_BSC_Price-List-Current.csv", "why": "'NEW' is not a date; no date inside, so used the file's own date (Dec 6)"}, {"folder": "Quotes", "original": "quote final FINAL.txt", "proposed": "2026-11-19_Alvarez-Mark_Quote-Q2291-Final.txt", "why": "Issued 11/19/2026 per the quote; customer and quote number from the file"}, {"folder": "Quotes", "original": "Whitfield quote.txt", "proposed": "2026-12-04_Whitfield-Karen_Quote-Q2304.txt", "why": "Issued 12/04/2026 per the quote; adds date and quote number"}, {"folder": "Receipts", "original": "IMG_scan_3.pdf", "proposed": "2026-12-02_HomeDepot_Supplies.pdf", "why": "Generic scan name; Home Depot receipt dated 12/02/2026"}, {"folder": "Receipts", "original": "receipt_granite_nov.pdf", "proposed": "2026-11-30_Granite-Mechanical_Receipt-G-5520.pdf", "why": "'nov' is not a full date; receipt dated 11/30/2026"}, {"folder": "Receipts", "original": "receipt_supplyhouse_1107.pdf", "proposed": "2026-11-07_Northeast-HVAC-Supply_Receipt-88213.pdf", "why": "'1107' checked against the receipt: 11/07/2026"}, {"folder": "Receipts", "original": "scan0012.pdf", "proposed": "2026-11-27_Shell_Fuel-Van2.pdf", "why": "Generic scan name; Shell fuel receipt for Van 2 dated 11/27/2026"}, {"folder": "Schedules", "original": "schedule Copy.csv", "proposed": "2026-12-06~_BSC_Tech-Schedule-Dec4-to-Dec9.csv", "why": "No date the file was made; used the file's own date. Covers visits Dec 4 to Dec 9"}, {"folder": "Vendors", "original": "supplier price increase.txt", "proposed": "2026-12-06~_Northeast-HVAC-Supply_Price-Increase-Dec27.txt", "why": "Names the supplier; Dec 27 is when prices rise, not the notice date, so used the file's own date"}, {"folder": "Vendors", "original": "vendor quotes furnaces.txt", "proposed": "2026-12-06~_BSC_Furnace-Quotes-3-Suppliers.txt", "why": "Internal side-by-side of three suppliers' quotes for 12 furnaces, so BSC; no date inside"}, {"folder": "Vendors", "original": "vendor_contacts.csv", "proposed": "2026-12-06~_BSC_Vendor-Contacts.csv", "why": "Internal contact list for three suppliers, so BSC; no date inside"}, {"folder": "invoices", "original": "INV-1052.txt", "proposed": "2026-10-31_Oakridge-Property-Group_Invoice-1052.txt", "why": "Name had only the number; invoice dated 10/31/2026 for Oakridge Property Group"}, {"folder": "invoices", "original": "invoice_1039_paid.txt", "proposed": "2026-10-25_Chen-Sofia_Invoice-1039-Paid.txt", "why": "Adds customer and date; invoice dated 10/25/2026 for Sofia Chen, marked paid"}, {"folder": "invoices", "original": "invoice_1047.txt", "proposed": "2026-11-16_Brennan-Tom_Invoice-1047.txt", "why": "Adds customer and date; invoice dated 11/16/2026 for Tom Brennan"}], "unsure": [{"folder": "Admin", "original": "job notes dana.txt", "reason": "Covers two customers (Oakridge and Alvarez); 'by Friday' has no date"}, {"folder": "Job Notes", "original": "tomas misc.txt", "reason": "Covers three customers (O'Neill, Chen, Oakridge)"}], "content": {"IMG_scan_3.pdf": "Home Depot\n\nDate: 12/02/2026\n\nDuct tape, mastic, wire nuts, 20 ft flex duct\nTotal: $47.83\nCard: Visa ending 4410", "INV-1052.txt": "INVOICE 1052\nOakridge Property Group\nDate: 10/31/2026   Due: 11/15/2026\nBoiler service, Units 1A-1D\nTotal: $1,240.00\nStatus: UNPAID", "Receipt (1).pdf": "Northeast HVAC Supply\n\nReceipt #88213\nDate: 11/07/2026\n\nFlame sensor x3 ........ $38.00 ea ... $114.00\nFurnace filter 16x25 x6 . $9.50 ea .... $57.00\nIgniter (universal) x2 .. $18.00 ea ... $36.00\nSubtotal ........................ $207.00\nTax 6.25% ....................... $12.94\nTotal ........................... $219.94\nPaid: Visa ending 4410", "Untitled document.txt": "", "Whitfield quote.txt": "Quote Q-2304\nKaren Whitfield, 14 Alder Lane\nReplace blower motor and inspect heat exchanger\nAmount: $780.00\nIssued 12/04/2026", "after hours process notes.txt": "Voice memo transcript: After hours the business line forwards to my cell. First thing I ask is do you smell gas.\nIf yes, get out and call the gas company, then call us back. If no, ask what the thermostat says.\nThen I text whoever is on call. They call the customer back within thirty minutes.", "email_whitfield_complaint.txt": "Subject: Furnace STILL broken\nFrom: Karen Whitfield\nHi, this is Karen Whitfield at 14 Alder Lane. Your tech fixed my furnace on Tuesday and it died again Thursday night.\nWe spent a freezing night with two kids. Then your guy showed up at 11:40 on Friday when your office said between 8 and 10.\nI took a half day off work for this. I want someone to explain what is going on and I want to know I am not paying for the second visit.", "insurance renewal.txt": "From: Harbor Insurance Agency\nYour commercial policy renews January 26. Renewal paperwork is due December 10, 2026.", "invoice 1047 copy.txt": "INVOICE 1047\nTom Brennan\nDate: 11/16/2026   Due: 11/26/2026\nDiagnostic visit + igniter replacement\nTotal: $385.00\nStatus: UNPAID", "invoice_1039_paid.txt": "INVOICE 1039\nSofia Chen\nDate: 10/25/2026   Due: 11/09/2026\nCirculator pump replacement\nTotal: $412.00\nStatus: PAID 11/05/2026", "invoices/invoice_1047.txt": "INVOICE 1047\nTom Brennan\nDate: 11/16/2026   Due: 11/26/2026\nDiagnostic visit + igniter replacement\nTotal: $385.00\nStatus: UNPAID", "job notes dana.txt": "Dana reminder: Oakridge wants estimates on 3 boilers by Friday. Units 2A, 3B, 5C. All ~20 yrs old.\nCheck if heat pump rebate applies for Alvarez (Mass Save?). Ask Priya.", "lee 12-3.txt": "Thurs - Whitfield 14 Alder. Furnace down again. Blower motor worn, not the igniter. Told her I'd need a part. 2 hrs.\nPart ordered Granite. Need to go back Fri morning. Left space heater? NO - did not leave one. Remind Priya to call her.", "marcus_notes_dec1.txt": "Tues 12/1 Hendricks 22 Pine St. Dx visit furnace not lighting. Replaced flame sensor (part cost 38), cleaned burners.\nCust said go ahead w repair. 1.5 hrs on site. Gave her a free filter, no charge. Driving about an hr round trip, not charging that.\nShe asked about quote for a new thermostat, not done yet. Cust name Linda I think.", "old invoice 2025.txt": "INVOICE 0864\nHendricks, Linda\nDate: 12/14/2025   Due: 12/29/2025\nFall tune-up\nTotal: $139.00\nStatus: PAID 12/17/2025", "pizza_dinner.pdf": "Tony's Pizza\n\nDate: 11/21/2026\n\nLarge pie + salad + 2 sodas\nTotal: $38.50\nCard: Visa ending 7712", "price_list.csv": "Service,Price\nDiagnostic visit,$85\nLabor per hour,$105\nFall heating tune-up,$139\nFall heating tune-up (plan member),$109", "prices_NEW.csv": "Service,Price\nDiagnostic visit,$89\nLabor per hour,$110\nFall heating tune-up,$149\nFall heating tune-up (plan member),$119", "quote final FINAL.txt": "BAY STATE COMFORT - QUOTE Q-2291 (FINAL)\nCustomer: Mark Alvarez\nJob: Replace oil furnace with 3-ton heat pump system; ductwork inspection\nAmount: $11,400.00\nValid for 30 days from issue. Issued: 11/19/2026\nInstall dates offered: Dec 16 or Dec 23", "quote_alvarez_v1.txt": "Quote Q-2291 (DRAFT v1 - superseded)\nMark Alvarez - heat pump install\nAmount: $12,100.00\nNote: Dana lowered price after site visit, see FINAL.", "receipt_granite_nov.pdf": "Granite Mechanical Wholesale\n\nReceipt #G-5520\nDate: 11/30/2026\n\nBlower motor 1/2 HP ......... $182.00\nCirculator pump .............. $146.00\nDelivery .................... $25.00\nTotal ....................... $353.00\nPaid: Check #2208", "receipt_supplyhouse_1107.pdf": "Northeast HVAC Supply\n\nReceipt #88213\nDate: 11/07/2026\n\nFlame sensor x3 ........ $38.00 ea ... $114.00\nFurnace filter 16x25 x6 . $9.50 ea .... $57.00\nIgniter (universal) x2 .. $18.00 ea ... $36.00\nSubtotal ........................ $207.00\nTax 6.25% ....................... $12.94\nTotal ........................... $219.94\nPaid: Visa ending 4410", "scan0012.pdf": "SHELL STATION 4417\n\nDate: 11/27/2026\n\nRegular unleaded 17.8 gal\nTotal: $61.20\nCard: Visa ending 4410\nVehicle: Van 2", "schedule Copy.csv": "Date,Time,Customer,Tech\n12/04,8-10,Whitfield,Lee\n12/07,2:00,O'Neill,Lee\n12/09,9-11,Hendricks,Marcus", "supplier price increase.txt": "From: Northeast HVAC Supply\nNotice: Effective December 27, 2026 prices increase 6% across all categories.\nOrders placed before December 27 are held at current pricing.", "to do.txt": "- call Oakridge\n- order filters\n- van 2 check engine light\n- Tomas Dec 14 off?\n- send review requests", "tomas misc.txt": "11/25 - Tune-up, O'Neill 31 Birch. All good, replaced filter. 1 hr.\n11/27 - Tune-up, Chen. Capacitor weak - told customer, she wants to wait. 1 hr.\n11/30 - Oakridge Group, Unit 3B boiler: pressure relief valve weeping. Needs replacement. quote?", "vendor quotes furnaces.txt": "12 gas furnaces, 96% efficiency, 80,000 BTU\n\nQuote A - Northeast HVAC Supply: $1,480/unit, $17,760 total. Delivery included. 1yr parts / 10yr heat exchanger. 5 business days. Net 30.\nQuote B - Granite Mechanical Wholesale: $1,395/unit, $16,740 total. Delivery $350 flat. 1yr parts / 20yr heat exchanger. 10 business days. Due on delivery.\nQuote C - ValleyAir Distributors: $1,350/unit, $16,200 total. Delivery not mentioned. \"Standard manufacturer warranty.\" 2-3 weeks. Net 15. 20% restocking fee on returns.", "vendor_contacts.csv": "Vendor,Contact,Phone\nNortheast HVAC Supply,Gail,555-0142\nGranite Mechanical Wholesale,Raj,555-0178\nValleyAir Distributors,Dennis,555-0199"}}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const wb = s => esc(s).replace(/_/g, '_<wbr>');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const approve = D.proposals.map(() => true);
+const STEPS = ['Before', 'Back up and sort', 'Approve new names', 'After', 'Summary'];
+let step = 0, sortedOnce = false, animating = false, peekSel = null, openFold = null, afterView = 'after';
+const $ = id => document.getElementById(id);
+
+function icon(name) {
+  if (name === 'folder' || name === 'rev')
+    return `<svg viewBox="0 0 40 34" aria-hidden="true"><path d="M2 6a3 3 0 0 1 3-3h10l4 4h16a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="${name==='rev'?'var(--flag)':'var(--manila)'}"/><path d="M2 12h36v17a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="${name==='rev'?'var(--flag2)':'var(--manila2)'}" opacity=".55"/></svg>`;
+  const ext = name.split('.').pop().toLowerCase();
+  const page = '<path d="M7 2h18l9 9v30a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" fill="var(--win)" stroke="var(--line)" stroke-width="1.5"/><path d="M25 2v9h9" fill="var(--soft)" stroke="var(--line)" stroke-width="1.5"/>';
+  let mark = '<path d="M11 18h16M11 23h16M11 28h11" stroke="var(--mute)" stroke-width="1.6"/>';
+  if (ext === 'pdf') mark = '<rect x="3" y="24" width="24" height="11" rx="2" fill="var(--flag)"/><text x="15" y="32.5" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Arial">PDF</text>';
+  if (ext === 'csv') mark = '<path d="M11 17h18v15H11zM11 22h18M11 27h18M17 17v15M23 17v15" fill="none" stroke="var(--ok)" stroke-width="1.5"/>';
+  return `<svg viewBox="0 0 40 44" aria-hidden="true">${page}${mark}</svg>`;
+}
+
+// Explorer order: folders first, then files, case-insensitive
+const beforeItems = (() => {
+  const folders = new Set(D.before.filter(p => p.includes('/')).map(p => p.split('/')[0]));
+  const loose = D.before.filter(p => !p.includes('/')).sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  return [...[...folders].map(f => ({folder: true, name: f})), ...loose.map(n => ({folder: false, name: n}))];
+})();
+const finalName = row => {
+  const i = D.proposals.findIndex(p => p.original === row.original && p.folder === row.subfolder);
+  return i >= 0 && approve[i] ? D.proposals[i].proposed : '';
+};
+const nApproved = () => approve.filter(Boolean).length;
+const files = n => n + (n === 1 ? ' file' : ' files');
+const reviewCount = D.move_log.filter(r => r.subfolder.startsWith('_REVIEW')).length;
+const regularFolders = D.folders.filter(f => !f.review).length;
+
+function renderSteps() {
+  $('steps').innerHTML = STEPS.map((s, i) => `<li><button type="button" data-step="${i}" ${i===step?'aria-current="step"':''}><b>${i===0?'':i}</b>${s}</button></li>`).join('');
+}
+function go(i) {
+  step = i; renderSteps(); render();
+  const cur = document.querySelector('[aria-current=step]'); if (cur) $('steps').scrollLeft = cur.parentElement.offsetLeft - 16;
+  const top = $('demo').getBoundingClientRect().top;
+  if (top < 0) $('demo').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+}
+
+function viewBefore() {
+  const sel = peekSel;
+  let peek = '<p>Click any file to see what is inside it. This is what the cleanup reads before it decides where a file belongs.</p>';
+  if (sel) {
+    const isFolder = beforeItems.find(x => x.name === sel)?.folder;
+    const body = isFolder ? D.before.filter(p => p.startsWith(sel + '/')).map(p => p.split('/')[1]).join('\n') : (D.content[sel] || '');
+    peek = `<h3>${esc(sel)}</h3>${isFolder ? '<p>Folder contents:</p>' : ''}<pre>${esc(body.trim() || '(this file is empty)')}</pre>`;
+  }
+  return {
+    path: 'This PC > Shared > Messy_Folder',
+    body: `<h2>The folder as the owner found it</h2>
+      <p class="lead">${D.loose_count} loose files and 1 folder. Names like <b>scan0012.pdf</b>, <b>quote final FINAL.txt</b> and <b>Untitled document.txt</b> say nothing about what is inside.</p>
+      <div class="split"><div class="grid">${beforeItems.map(it => `<button type="button" class="item" data-peek="${esc(it.name)}" aria-pressed="${sel===it.name}">${icon(it.folder?'folder':it.name)}<span>${esc(it.name)}</span></button>`).join('')}</div>
+      <aside class="peek" aria-live="polite">${peek}</aside></div>`,
+    foot: `<span>${beforeItems.length} items</span><button class="btn" type="button" data-go="1">Run pass 1: back up and sort</button>`
+  };
+}
+
+function logTable() {
+  return `<details class="log"><summary>See the move log (MOVE_LOG.xlsx, ${D.move_log.length} rows)</summary>
+    <div class="scroll"><table class="stack"><thead><tr><th>Original Name</th><th>New Subfolder</th><th>Reason</th><th>Renamed To</th></tr></thead><tbody>
+    ${D.move_log.map(r => `<tr><td class="old">${esc(r.original)}</td><td>${esc(r.subfolder)}</td><td class="why">${esc(r.reason)}</td><td class="new">${esc(step >= 3 ? finalName(r) : '')}</td></tr>`).join('')}
+    </tbody></table></div></details>`;
+}
+
+function viewSort() {
+  const det = openFold ? (() => {
+    const rows = D.move_log.filter(r => r.subfolder === openFold);
+    return `<div class="detail"><h3>${esc(openFold)}</h3><ul>${rows.map(r => `<li><b>${esc(r.original)}</b>: <span>${esc(r.reason)}</span></li>`).join('')}</ul></div>`;
+  })() : '<p class="note">Click a folder to see which files went in and why.</p>';
+  return {
+    path: 'This PC > Shared > Messy_Folder',
+    body: `<h2>Pass 1: back up, sort, flag and log</h2>
+      <ul class="checks" id="checks">
+        <li>Backup copy made next to the folder: ${D.total_files} of ${D.total_files} files, counts match</li>
+        <li>Duplicates checked by file fingerprint, not by name</li>
+        <li>${D.total_files} files sorted into ${regularFolders} folders, ${reviewCount} set aside in _REVIEW folders</li>
+        <li>Move log saved with ${D.move_log.length} rows, one per file. Nothing deleted or renamed</li>
+      </ul>
+      <div class="sortbox" id="sortbox"><div class="pilewrap"><p class="note" style="margin:0 0 6px">Loose files</p><div class="pile" id="pile"></div></div>
+      <div><div class="folders" id="folders">${D.folders.map(f => `<button type="button" class="fold ${f.review?'rev':''}" data-fold="${esc(f.name)}" aria-pressed="${openFold===f.name}">${icon(f.review?'rev':'folder')}<span><b>${wb(f.name)}</b><small data-count>${files(f.count)}</small></span></button>`).join('')}</div>
+      ${det}</div></div>${logTable()}`,
+    foot: `<span>${D.folders.length} folders, ${D.total_files} files</span><button class="btn" type="button" data-go="2">Run pass 2: propose new names</button>`,
+    after: () => { if (!sortedOnce) { sortedOnce = true; animateSort(); } else $('sortbox').classList.add('done'); }
+  };
+}
+
+function animateSort() {
+  animating = true;
+  const pile = $('pile'), checks = [...document.querySelectorAll('#checks li')];
+  const counts = {};
+  document.querySelectorAll('[data-fold]').forEach(b => { counts[b.dataset.fold] = b.querySelector('[data-count]'); counts[b.dataset.fold].textContent = files(0); });
+  const rows = D.move_log.slice();
+  pile.innerHTML = rows.map((r, i) => `<span data-i="${i}">${esc(r.original)}</span>`).join('');
+  checks.forEach(c => c.classList.add('wait'));
+  const tally = {};
+  const done = () => { animating = false; checks.forEach(c => c.classList.remove('wait')); for (const k in counts) counts[k].textContent = files(D.folders.find(f => f.name === k).count); $('sortbox').classList.add('done'); };
+  if (reduce) return done();
+  checks[0].classList.remove('wait');
+  setTimeout(() => checks[1].classList.remove('wait'), 500);
+  rows.forEach((r, i) => setTimeout(() => {
+    if (step !== 1) { animating = false; return; }
+    const chip = pile.querySelector(`[data-i="${i}"]`), target = document.querySelector(`[data-fold="${CSS.escape(r.subfolder)}"]`);
+    if (!chip || !target) return;
+    const a = chip.getBoundingClientRect(), b = target.getBoundingClientRect();
+    const fly = document.createElement('span'); fly.className = 'fly'; fly.textContent = r.original;
+    fly.style.left = a.left + 'px'; fly.style.top = a.top + 'px'; document.body.appendChild(fly);
+    chip.style.visibility = 'hidden';
+    const anim = fly.animate([{transform: 'translate(0,0)', opacity: 1}, {transform: `translate(${b.left + 20 - a.left}px,${b.top + 14 - a.top}px) scale(.6)`, opacity: .2}], {duration: 650, easing: 'cubic-bezier(.5,0,.3,1)'});
+    anim.onfinish = () => { fly.remove(); tally[r.subfolder] = (tally[r.subfolder] || 0) + 1; if (counts[r.subfolder]) counts[r.subfolder].textContent = files(tally[r.subfolder]); if (i === rows.length - 1) done(); };
+  }, 900 + i * 95));
+}
+
+function viewApprove() {
+  return {
+    path: 'This PC > Shared > Messy_Folder > RENAME_PROPOSAL.xlsx',
+    body: `<h2>Pass 2: proposed names, waiting for the owner's OK</h2>
+      <p class="lead">Any name missing a date, a customer or vendor, or what the file is gets a proposal. Every new name follows one pattern: date, customer or vendor, then what the file is. A <b>~</b> after the date means the date was worked out rather than printed in the file. Untick any row to keep the old name, then approve.</p>
+      <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Folder</th><th>Original name</th><th>Proposed name</th><th>Why</th><th>Approve</th></tr></thead><tbody>
+      ${D.proposals.map((p, i) => `<tr><td class="n">${i + 1}</td><td>${esc(p.folder)}</td><td class="old">${esc(p.original)}</td><td class="new">${wb(p.proposed)}</td><td class="why">${esc(p.why)}</td><td><label class="tog"><input type="checkbox" data-ap="${i}" ${approve[i]?'checked':''}>${approve[i]?'Yes':'No'}</label></td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="unsure"><h3>Left alone and listed on the "Unsure" sheet</h3><ul>${D.unsure.map(u => `<li><b>${esc(u.original)}</b> (${esc(u.folder)}): ${esc(u.reason)}</li>`).join('')}</ul></div>
+      <p class="note">Files in _REVIEW folders are never renamed. In real use the owner can also edit any proposed name in the spreadsheet or reply in plain words, like "skip row 4."</p>`,
+    foot: `<span id="apcount">${nApproved()} of ${D.proposals.length} approved</span><button class="btn" type="button" data-go="3" id="apbtn">Approve and rename ${files(nApproved())}</button>`
+  };
+}
+
+function viewAfter() {
+  const showAfter = afterView === 'after';
+  let inner;
+  if (showAfter) {
+    inner = `<ul class="stats"><li><b>${D.total_files}</b>files before</li><li><b>${D.total_files}</b>files after</li><li><b>0</b>deleted</li><li><b>${nApproved()}</b>renamed</li><li><b>${reviewCount}</b>set aside to review</li></ul>
+    <div class="tree">${D.folders.map(f => {
+      const rows = D.move_log.filter(r => r.subfolder === f.name).map(r => ({r, n: finalName(r)})).sort((a, b) => (a.n || a.r.original).toLowerCase().localeCompare((b.n || b.r.original).toLowerCase()));
+      return `<section><h3 class="${f.review?'rev':''}">${icon(f.review?'rev':'folder')}${esc(f.name)}</h3><ul>${rows.map(({r, n}) => n ? `<li class="r">${esc(n)}<small>was ${esc(r.original)}</small></li>` : `<li>${esc(r.original)}</li>`).join('')}</ul></section>`;
+    }).join('')}</div>`;
+  } else {
+    inner = `<div class="grid">${beforeItems.map(it => `<div class="item">${icon(it.folder?'folder':it.name)}<span>${esc(it.name)}</span></div>`).join('')}</div>`;
+  }
+  return {
+    path: 'This PC > Shared > Messy_Folder',
+    body: `<h2>Pass 3: the same folder, before and after</h2>
+      <p class="lead">Only approved names changed. Every file stayed in its folder and kept its contents, and the move log now shows each new name next to the old one.</p>
+      <div class="seg" role="group" aria-label="Compare"><button type="button" data-view="before" aria-pressed="${!showAfter}">Before</button><button type="button" data-view="after" aria-pressed="${showAfter}">After</button></div>
+      ${inner}${showAfter ? logTable() : ''}`,
+    foot: `<span>Backup folder untouched: Messy_Folder_backup</span><button class="btn" type="button" data-go="4">Read the summary</button>`
+  };
+}
+
+function viewSummary() {
+  return {
+    path: 'This PC > Shared > Messy_Folder > CLEANUP_SUMMARY.md',
+    body: `<article class="doc">
+      <h2>Cleanup summary: Bay State Comfort shared folder</h2>
+      <p class="meta">Written during pass 1 on Dec 6, 2026, from the files in the folder. Saved as CLEANUP_SUMMARY.md.</p>
+      <h3>Invoices</h3><ul>
+        <li><b>#1052, Oakridge Property Group:</b> <span class="amt">$1,240.00</span> unpaid, due Nov 15. <span class="tag">Past due</span></li>
+        <li><b>#1047, Tom Brennan:</b> <span class="amt">$385.00</span> unpaid, due Nov 26. <span class="tag">Past due</span></li>
+        <li><b>#1039, Sofia Chen:</b> <span class="amt">$412.00</span>, paid Nov 5.</li>
+        <li>Unpaid in total: <span class="amt">$1,625.00</span>.</li>
+        <li>No invoice in this folder yet for these visits: Hendricks (Dec 1, 1.5 hrs plus a $38 part), Whitfield (Dec 3, 2 hrs), O'Neill tune-up (Nov 25), Chen tune-up (Nov 27). They may be billed somewhere else. Worth a check.</li></ul>
+      <h3>Upcoming deadlines</h3><ul>
+        <li><b>Dec 9:</b> Hendricks appointment, 9 to 11, Marcus.</li>
+        <li><b>Dec 10:</b> insurance renewal paperwork due to Harbor Insurance Agency (policy renews Jan 26).</li>
+        <li><b>About Dec 19:</b> Alvarez quote Q-2291 (<span class="amt">$11,400</span>, issued Nov 19, good for 30 days) runs out. Install dates offered: Dec 16 or Dec 23.</li>
+        <li><b>Dec 27:</b> Northeast HVAC Supply raises prices 6%. Orders placed before then keep current pricing, which matters for the 12-furnace order now being priced by three suppliers.</li>
+        <li>Oakridge wants estimates on 3 boilers (Units 2A, 3B, 5C) "by Friday." The note has no date.</li></ul>
+      <h3>Customers waiting on a reply</h3><ul>
+        <li><b>Karen Whitfield:</b> <span class="tag">Reply first</span> Her furnace failed again two days after a repair, and the Friday visit came at 11:40 instead of 8 to 10. She wants an explanation and doesn't want to pay for the second visit. Lee's note asks the office to call her. Her new quote (Q-2304, $780) is ready. Dana approves any reply to an unhappy customer.</li>
+        <li><b>Oakridge Property Group:</b> the boiler estimates above, plus Tomas found a leaking pressure relief valve on Unit 3B that needs replacing. Have a tech confirm it soon. They also owe $1,240.</li>
+        <li><b>Linda Hendricks:</b> asked for a quote on a new thermostat. Not done yet.</li>
+        <li><b>Mark Alvarez:</b> waiting on a decision about the heat pump quote. Dana's note says to check whether a Mass Save rebate applies.</li>
+        <li><b>Sofia Chen:</b> weak capacitor found at her tune-up. She chose to wait, so a follow-up is due.</li></ul>
+      <h3>Anything I was unsure about</h3><ul>
+        <li><b>Receipt (1).pdf</b> and <b>receipt_supplyhouse_1107.pdf</b> are the same receipt (#88213, $219.94), but the files aren't byte-for-byte identical. I flagged the copy as a likely duplicate. Make sure it wasn't entered in the books twice.</li>
+        <li><b>pizza_dinner.pdf</b> was paid on a card ending 7712, not the business card ending 4410. I flagged it as personal. Please confirm.</li>
+        <li><b>Untitled document.txt</b> is empty.</li>
+        <li><b>schedule Copy.csv</b> has "Copy" in its name, but there was no original, so I kept it as the current schedule.</li>
+        <li>Marcus's note says the Hendricks customer is "Linda I think." Last year's invoice also says Linda Hendricks.</li>
+        <li>Receipt math checked: every total matches its line items.</li></ul>
+    </article>`,
+    foot: `<span>That's the whole cleanup: ${D.total_files} files sorted, ${nApproved()} renamed, nothing deleted.</span><button class="btn ghost" type="button" data-go="0">Start over</button>`
+  };
+}
+
+const VIEWS = [viewBefore, viewSort, viewApprove, viewAfter, viewSummary];
+function render() {
+  const v = VIEWS[step]();
+  $('path').textContent = v.path; $('pane').innerHTML = v.body; $('foot').innerHTML = v.foot;
+  if (v.after) v.after();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-ap]'); if (!t) return;
+  if (t.dataset.step) go(+t.dataset.step);
+  else if (t.dataset.go) { if (t.dataset.go === '0') { sortedOnce = false; peekSel = null; openFold = null; afterView = 'after'; approve.fill(true); } go(+t.dataset.go); }
+  else if (t.dataset.peek !== undefined) { peekSel = peekSel === t.dataset.peek ? null : t.dataset.peek; render(); }
+  else if (t.dataset.fold !== undefined) { if (animating) return; openFold = openFold === t.dataset.fold ? null : t.dataset.fold; render(); }
+  else if (t.dataset.view) { afterView = t.dataset.view; render(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (t.dataset.ap === undefined) return;
+  approve[+t.dataset.ap] = t.checked;
+  t.parentElement.lastChild.textContent = t.checked ? 'Yes' : 'No';
+  $('apcount').textContent = `${nApproved()} of ${D.proposals.length} approved`;
+  $('apbtn').textContent = nApproved() ? `Approve and rename ${files(nApproved())}` : 'Continue without renaming';
+});
+$('copy').addEventListener('click', async () => {
+  const b = $('copy');
+  try { await navigator.clipboard.writeText('ai.guy.nearby@gmail.com'); b.textContent = 'Email address copied'; }
+  catch { b.textContent = 'Copy failed: select the address'; }
+});
+new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } }).observe(document.body, {childList: true, subtree: true});
+renderSteps(); render();
+}
+</script>
+</body>
+</html>
